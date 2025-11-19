@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>4CONNECT – Beyond Limits</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* ===== RESET SIMPLE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1b325f, #060818 55%, #140321);
+      color: #f5f7ff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #4fd5ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== LAYOUT GLOBAL ===== */
+    header {
+      padding: 1.8rem 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.2));
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header img {
+      height: 60px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #8ee4ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav li {
+      opacity: 0.9;
+    }
+
+    nav li:hover {
+      opacity: 1;
+    }
+
+    main {
+      padding: 2.5rem 8% 4rem 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== SECTION HERO ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3vw + 1rem, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span.accent {
+      color: #4fd5ff;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #c4d7ff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 245, 255, 0.35);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c8f3ff;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #16d5ff, #ff3fb8);
+      color: #04101a;
+      box-shadow: 0 0 18px rgba(112, 239, 255, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #f5f7ff;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, rgba(76, 216, 255, 0.08), rgba(255, 64, 171, 0.06));
+      border: 1px solid rgba(116, 208, 255, 0.3);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 1rem;
+      display: block;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.5rem;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #dff8ff;
+      border: 1px solid rgba(111, 231, 255, 0.6);
+    }
+
+    /* ===== SECTIONS GENERALES ===== */
+    section {
+      margin-bottom: 3.2rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    section h2 span {
+      color: #4fd5ff;
+    }
+
+    section p {
+      color: #d1e1ff;
+      max-width: 900px;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== CARDS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(80, 224, 255, 0.06), rgba(14, 14, 40, 0.95));
+      border-radius: 1rem;
+      padding: 1.3rem 1.3rem 1.5rem;
+      border: 1px solid rgba(117, 201, 255, 0.25);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #c4d7ff;
+    }
+
+    .card span.mini-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8ee4ff;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ===== BLOC ARCHI ===== */
+    .archi-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .archi-diagram {
+      background: radial-gradient(circle at top, rgba(79, 213, 255, 0.18), rgba(9, 8, 32, 0.96));
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      border: 1px solid rgba(130, 214, 255, 0.4);
+      font-size: 0.85rem;
+    }
+
+    .archi-tier {
+      border-radius: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.7rem;
+      background: rgba(1, 10, 28, 0.8);
+      border: 1px solid rgba(147, 220, 255, 0.4);
+    }
+
+    .archi-tier strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: #4fd5ff;
+      font-size: 0.9rem;
+    }
+
+    .archi-arrow {
+      text-align: center;
+      margin: 0.2rem 0 0.4rem;
+      font-size: 0.75rem;
+      color: #f5b3ff;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(17, 155, 255, 0.35), rgba(255, 45, 161, 0.3));
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      color: #04101a;
+      margin-top: 1.5rem;
+    }
+
+    .contact-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-fields {
+      font-size: 0.9rem;
+    }
+
+    .contact-fields p {
+      margin-bottom: 0.35rem;
+      color: #02141b;
+    }
+
+    .field-placeholder {
+      font-weight: 600;
+      color: #012833;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 1.8rem 8% 2rem;
+      color: #8aa0d8;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .archi-wrapper,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 1.8rem 6% 3rem 6%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <!-- Mets ici ton fichier logo -->
+    <!-- Par exemple: logo-4connect-banniere.png -->
+    <img src="logo-4connect-banniere.png" alt="Logo 4CONNECT" />
+    <div class="brand-title">4CONNECT · Beyond Limits</div>
+    <nav>
+      <ul>
+        <li><a href="#soc">SOC & Sécurité</a></li>
+        <li><a href="#cloud">Cloud & Modernisation</a></li>
+        <li><a href="#archi">Architecture</a></li>
+        <li><a href="#contact">Contact / Infos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          4CONNECT – <span class="accent">Modernisation & Sécurité IT</span>
+        </h1>
+        <p class="hero-subtitle">
+          4CONNECT accompagne les entreprises dans la modernisation de leur
+          infrastructure, la sécurisation des environnements Cloud et la
+          continuité de service de leurs plateformes critiques (SOC, SaaS, SI métier).
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">SOC 24/7</span>
+          <span class="tag">Hybrid Cloud</span>
+          <span class="tag">ZTNA · Zero Trust</span>
+          <span class="tag">Automatisation</span>
+          <span class="tag">PRA / PCA</span>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary">Découvrir nos expertises</button>
+          <button class="btn btn-secondary">Voir l’architecture cible</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Tu peux aussi utiliser ici la grande image avec circuits -->
+        <img src="logo-4connect-circuits.png" alt="Illustration 4CONNECT" />
+        <div class="hero-badge">
+          SOC · Cloud · Sécurité · Automatisation
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERTISES SOC & SÉCURITÉ ===== -->
+    <section id="soc">
+      <h2><span>#</span> SOC & Sécurité avancée</h2>
+      <p>
+        4CONNECT conçoit des infrastructures capables de supporter un
+        <strong>SOC (Security Operations Center) 24/7</strong>, avec une
+        supervision continue, une détection d’incidents renforcée et des
+        mécanismes de réponse adaptés aux exigences réglementaires
+        européennes et suisses.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="mini-label">Surveillance</span>
+          <h3>SOC 24/7 & corrélation d’événements</h3>
+          <p>
+            Mise en place d’une chaîne de supervision permettant de collecter,
+            corréler et analyser les logs systèmes, réseaux et applicatifs afin
+            de détecter les comportements anormaux en continu.
+          </p>
+        </article>
+        <article class="card">
+          <span class="mini-label">Zero Trust</span>
+          <h3>ZTNA & authentification forte</h3>
+          <p>
+            Remplacement progressif du VPN classique par une approche
+            <em>Zero Trust Network Access</em>, combinée à une
+            <strong>authentification multi-facteur</strong>, en particulier
+            pour les comptes administrateurs.
+          </p>
+        </article>
+        <article class="card">
+          <span class="mini-label">Conformité</span>
+          <h3>Réglementation suisse & UE</h3>
+          <p>
+            Intégration des contraintes RGPD, CNIL et des spécificités
+            suisses (localisation des données, exigences sectorielles),
+            afin de garantir une infrastructure conforme et auditable.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CLOUD & MODERNISATION ===== -->
+    <section id="cloud">
+      <h2><span>#</span> Cloud, modernisation & automatisation</h2>
+      <p>
+        L’objectif cible de 4CONNECT est une infrastructure
+        <strong>hybride à 70&nbsp;% Cloud</strong>, combinant la robustesse
+        de l’on-premise pour certaines données critiques et la flexibilité
+        du Cloud pour les workloads évolutifs.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="mini-label">Hybridation</span>
+          <h3>Infrastructure hybride France / Suisse</h3>
+          <p>
+            Architecture répartie entre plusieurs sites (Paris, Lyon,
+            Nantes, Genève), avec une consolidation des services
+            stratégiques sur le futur siège suisse.
+          </p>
+        </article>
+        <article class="card">
+          <span class="mini-label">Automatisation</span>
+          <h3>Déploiement et gestion des postes</h3>
+          <p>
+            Utilisation d’outils tels qu’Autopilot pour automatiser
+            la préparation des postes, les mises à jour et la gestion
+            du parc utilisateur sur le long terme.
+          </p>
+        </article>
+        <article class="card">
+          <span class="mini-label">Collaboration</span>
+          <h3>Environnements collaboratifs modernes</h3>
+          <p>
+            Migration vers <strong>Microsoft 365</strong> et
+            <strong>SharePoint</strong>, classification des données,
+            traçabilité via Microsoft Purview et espaces dédiés
+            par département.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURE ===== -->
+    <section id="archi">
+      <h2><span>#</span> Architecture cible (vue simplifiée)</h2>
+      <p>
+        La modernisation proposée par 4CONNECT repose sur une architecture
+        segmentée, sécurisée et hautement disponible, adaptée aussi bien
+        aux besoins du SOC qu’aux plateformes SaaS internes.
+      </p>
+
+      <div class="archi-wrapper">
+        <div class="archi-diagram">
+          <div class="archi-tier">
+            <strong>Niveau 1 – Utilisateurs & postes</strong>
+            Postes Windows 11 compatibles TPM2, mobilité et télétravail,
+            accès sécurisé via ZTNA et MFA.
+          </div>
+          <div class="archi-arrow">▼</div>
+          <div class="archi-tier">
+            <strong>Niveau 2 – Réseau & segmentation</strong>
+            VLAN dédiés, micro-segmentation, WiFi sécurisé (WiFi 6.x),
+            routage et filtrage centralisé.
+          </div>
+          <div class="archi-arrow">▼</div>
+          <div class="archi-tier">
+            <strong>Niveau 3 – Services & applications</strong>
+            Plateforme SaaS, outils SOC, messagerie Microsoft 365,
+            outils ITSM (Jira / Confluence).
+          </div>
+          <div class="archi-arrow">▼</div>
+          <div class="archi-tier">
+            <strong>Niveau 4 – Données, sauvegardes & Cloud</strong>
+            Stockage multi-sites, sauvegardes 3-2-1, réplication,
+            workloads répartis entre on-premise et Cloud public.
+          </div>
+        </div>
+
+        <div>
+          <p>
+            Cette vue est volontairement simplifiée pour le devoir, mais
+            illustre la capacité de 4CONNECT à concevoir une infrastructure
+            complète : du poste utilisateur jusqu’aux sauvegardes et à la
+            continuité d’activité (PRA / PCA).
+          </p>
+          <p>
+            L’ensemble est pensé pour supporter une migration progressive
+            (ex. : déménagement vers Genève), tout en limitant les
+            interruptions de production et en améliorant les indicateurs
+            de performance (SLAs, temps de réponse, disponibilité).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT / INFOS SOCIÉTÉ ===== -->
+    <section id="contact">
+      <h2><span>#</span> Informations société & contact</h2>
+      <p>
+        Les informations ci-dessous peuvent être adaptées selon le contexte
+        de ton devoir (adresse fictive, téléphone, etc.).
+      </p>
+
+      <div class="contact-box">
+        <div>
+          <h3>4CONNECT – Beyond Limits</h3>
+          <p>
+            Société spécialisée dans la conception, la modernisation et la
+            sécurisation d’infrastructures informatiques pour les environnements
+            critiques (SOC, SaaS, Cloud hybride).
+          </p>
+          <p>
+            Nos missions : fiabiliser les plateformes, améliorer l’expérience
+            utilisateur et garantir la continuité d’activité, en combinant
+            technologies Cloud, automatisation et bonnes pratiques de sécurité.
+          </p>
+        </div>
+        <div class="contact-fields">
+          <p><span class="field-placeholder">Adresse :</span> [à compléter]</p>
+          <p><span class="field-placeholder">Affaire suivie par :</span> [Nom / Prénom]</p>
+          <p><span class="field-placeholder">Email :</span> [email@4connect.example]</p>
+          <p><span class="field-placeholder">Téléphone :</span> [+33 (0)X XX XX XX XX]</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 4CONNECT – Beyond Limits · Page web réalisée dans le cadre d’un devoir scolaire.
+  </footer>
+</body>
+</html>
